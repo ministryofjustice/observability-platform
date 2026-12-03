@@ -1,33 +1,44 @@
 ---
 title: Observability Platform
-last_reviewed_on: 2026-10-01
+last_reviewed_on: 2026-12-03
 review_in: 3 months
 weight: 0
 ---
 
 # <%= current_page.data.title %>
 
-This documentation is intended for the Observability Platform team. It covers the current service and the separate discovery of a future Observability Platform.
+This documentation is intended for the Observability Platform team. It covers the current service, the decisions made about its future, and the discovery work that continues to inform it.
 
 If you are a user of the Observability Platform, please refer to the [Observability Platform User Guide](https://user-guide.observability-platform.service.justice.gov.uk/).
+
+## Direction
+
+The Observability Platform will use Grafana Cloud with a hybrid data model to support Cloud Platform 3 (CP3). Live services start moving from CP2 to CP3 in June 2027.
+
+- Telemetry stays in MoJ AWS accounts (Amazon Managed Service for Prometheus, OpenSearch and CloudWatch). Grafana Cloud queries it on demand through Private Data Source Connect.
+- Our extended goal is to have Kubernetes metrics in Grafana Cloud for Kubernetes monitoring.
+- We plan to purchase the Grafana Cloud Enterprise plan in Q1 2027.
+
+Read [ADR 0004](/architecture-decision-records/0004-use-grafana-cloud-hybrid-model-for-cp3.html), [ADR 0005](/architecture-decision-records/0005-purchase-grafana-cloud-enterprise-plan.html) and the [Grafana Cloud architecture](/architecture/grafana-cloud.html).
 
 ## Current platform
 
 The existing Observability Platform is hosted on Modernisation Platform and uses Amazon Managed Grafana. This is the current service; its architecture and runbooks remain documented here.
 
-The current offering is intended to be retired in the future. No retirement date or migration timetable is announced here, and discovery does not mean the current service has closed.
+The current offering is intended to be retired in the future. No retirement date or migration timetable is announced here.
 
 - [Architecture](/architecture/)
+- [Grafana Cloud architecture](/architecture/grafana-cloud.html)
 - [Architecture Decision Records](/architecture-decision-records/)
 - [Runbooks](/runbooks/)
 
-These pages describe the existing platform and its decision records, not an approved architecture for the future solution.
+The Architecture and Runbooks pages describe the Amazon Managed Grafana service. Content for Grafana Cloud is being added as it is built.
 
-## New platform discovery
+## Discovery
 
-We are in discovery to understand how teams across Modernisation Platform, Cloud Platform, and other Ministry of Justice environments currently approach observability. We want to understand what works, where teams encounter difficulties, and what a future solution should support before deciding on an approach.
+Discovery continues to build our understanding of how teams across Modernisation Platform, Cloud Platform, and other Ministry of Justice environments approach observability. We want to understand what works, where teams encounter difficulties, and what the platform should support as it develops.
 
-Discovery is not an announcement of a selected product or an available replacement service.
+Discovery has informed the direction above, but it does not by itself define a service catalogue, onboarding process or delivery roadmap.
 
 - [About the discovery](/discovery/index.html)
 - [Understanding teams' needs](/discovery/understanding-team-needs.html)

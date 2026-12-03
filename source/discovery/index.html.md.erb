@@ -1,6 +1,6 @@
 ---
 title: Observability Platform discovery
-last_reviewed_on: 2026-10-01
+last_reviewed_on: 2026-12-03
 review_in: 3 months
 weight: 10
 ---
@@ -9,13 +9,15 @@ weight: 10
 
 We are in discovery to understand how teams across the Ministry of Justice monitor and investigate the behaviour of their applications and infrastructure.
 
-This work will help us understand what a future Observability Platform should provide, based on teams' needs and experiences rather than starting with a selected tool.
+This work helps us understand what the Observability Platform should provide, based on teams' needs and experiences.
 
-## Current service and future discovery
+## Current service, direction and discovery
 
 The existing Observability Platform is hosted on Modernisation Platform and uses Amazon Managed Grafana. Its [architecture](/architecture/) and [runbooks](/runbooks/) describe the current service.
 
-The current offering is intended to be retired in the future. This discovery does not announce a retirement date or migration timetable, and does not mean the current service has closed. Existing onboarding and access guidance remains in the [user guide](https://user-guide.observability-platform.service.justice.gov.uk/).
+The current offering is intended to be retired in the future. No retirement date or migration timetable has been announced, and the current service has not closed. Existing onboarding and access guidance remains in the [user guide](https://user-guide.observability-platform.service.justice.gov.uk/).
+
+The platform's direction has now been decided: Grafana Cloud with a hybrid data model, aligned to the Cloud Platform 3 (CP3) go-live in June 2027. See [ADR 0004](/architecture-decision-records/0004-use-grafana-cloud-hybrid-model-for-cp3.html) and the [Grafana Cloud architecture](/architecture/grafana-cloud.html).
 
 The discovery has a broader scope than the existing service. We want to understand experiences across Modernisation Platform, Cloud Platform, and other Ministry of Justice teams. Taking part does not mean a team is onboarding to a new service.
 
@@ -33,9 +35,13 @@ Read more about [understanding teams' needs](/discovery/understanding-team-needs
 
 ## What remains undecided
 
-The future solution, architecture, and service offering have not been established through this discovery. The topics documented here are areas to investigate, not a committed service catalogue or delivery roadmap.
+The topics documented here are areas to investigate, not a committed service catalogue or delivery roadmap. Still to be decided include:
 
-These pages do not announce a selected supplier, a replacement service ready for use, or a migration requirement for existing users.
+- Whether and when Kubernetes metrics, and any other telemetry, move into Grafana Cloud. The Kubernetes metrics goal has no date.
+- When Amazon Managed Grafana is retired.
+- How teams are onboarded to Grafana Cloud, and the ownership and support model between Cloud Platform and the Observability Platform team.
+
+These pages do not announce a migration requirement for existing users.
 
 ## Contribute to discovery
 

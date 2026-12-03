@@ -1,0 +1,79 @@
+---
+title: Use Grafana Cloud with a hybrid data model for Cloud Platform 3
+last_reviewed_on: 2026-12-03
+review_in: 3 months
+---
+
+# <%= current_page.data.title %>
+
+## Metadata
+
+| ID   | Data Proposed | Proposer(s)                    | Data Decided | Decider(s)                | Status      |
+|:----:|:-------------:|:------------------------------:|:------------:|:-------------------------:|:-----------:|
+| 0004 | 02/12/2026    | Observability Platform team    | 03/12/2026   | Deputy Director, Chief Engineer<br>Head of Strategy | ✅ Accepted |
+
+## Context and Problem Statement
+
+Live services start moving from Cloud Platform 2 (CP2) to Cloud Platform 3 (CP3) in June 2027. The Observability Platform needs to be ready to support them, and it needs to decide where CP3's telemetry is stored and which Grafana runs on top of it.
+
+A Grafana Cloud stack already exists in AWS London (`eu-west-2`). It can be used in two ways:
+
+- **Hybrid:** telemetry stays in MoJ AWS accounts, in Amazon Managed Service for Prometheus (AMP), OpenSearch and CloudWatch. Grafana Cloud queries it on demand through Private Data Source Connect (PDC) over AWS PrivateLink.
+- **Full Grafana Cloud:** collectors send telemetry to Grafana Cloud, which stores it.
+
+## Decision Drivers
+
+- The CP2 to CP3 migration date of June 2027 should not move.
+- Stored telemetry staying in MoJ AWS accounts is the simplest way to meet Security's data-control requirements.
+- CP3's collection design (ADOT for metrics, Fluent Bit for logs) should not need to change.
+- Year one should stay within the first-year budget.
+- Moving telemetry into Grafana Cloud needs data owner decisions, Security approval and Technical Design Authority agreement, and these are not yet in place.
+- Dependence on a single supplier for storage and dashboards should be low.
+
+## Considered Options
+
+1. **Hybrid first, then migrate step by step.** Services move to CP3 from June 2027 with their telemetry in AWS. Data moves to Grafana Cloud one type at a time afterwards, if and when each move proves its value.
+1. **Full Grafana Cloud ready before June 2027.** Build and prove the pipeline that sends CP3's telemetry to Grafana Cloud before services arrive, so every service has its telemetry stored in Grafana Cloud from its first day.
+
+Amazon Managed Grafana was also costed as a comparison point.
+
+## Decision Outcome
+
+We will use **option 1: the hybrid model**, so that the CP3 go-live in June 2027 is not dependent on approvals for moving telemetry into Grafana Cloud.
+
+- Metrics stay in AMP, logs stay in OpenSearch and CloudWatch, and the S3 compliance archive and SOC feed are unchanged.
+- Grafana Cloud provides dashboards, alerting, Git Sync, Grafana Assistant, IRM and SLOs, and reads data through PDC.
+- **Extended goal:** send CP3's Kubernetes metrics to Grafana Cloud so that teams can use Kubernetes Monitoring. Application metrics and logs stay in AWS. This is a goal, not a condition of the June go-live, and no date has been set.
+
+This decision does not commit us to moving any other type of telemetry into Grafana Cloud. Any such move will be proposed and decided separately, on the evidence of its cost and value.
+
+See [Grafana Cloud architecture](/architecture/grafana-cloud.html) for how the hybrid model fits together.
+
+## Consequences
+
+**Benefits**
+
+- The CP2 to CP3 migration plan does not change.
+- Stored telemetry stays in MoJ accounts.
+- There is no re-instrumentation: collection follows CP3's existing design.
+- The Grafana Cloud bill is driven by users and features rather than data volume.
+- If Grafana Cloud has an incident, telemetry keeps landing in AWS and only the dashboards are affected.
+- Dashboards are kept in Git, so we stay portable.
+- The full Grafana Cloud model can still be reached later, although doing so once services are live is slower.
+
+**Costs and risks**
+
+- We keep running and paying for storage (AMP, OpenSearch and CloudWatch), so there are two platforms to operate.
+- Features that need data to be held in Grafana Cloud are not available for data left in AWS. This includes Adaptive Telemetry, Logs Drilldown and label-based access control within a shared data source. Kubernetes Monitoring and the Knowledge Graph depend on the extended goal above.
+- Without label-based access control, separating business units needs a data source for each one. This affects [how Cloud Platform tenants are designed](https://github.com/ministryofjustice/observability-platform/issues/339).
+- PDC sits in every query path. Each PDC agent's performance drops at around 100 to 300 requests a second, so each VPC needs several agents and the token rotation that [automates this](https://github.com/ministryofjustice/observability-platform/issues/338).
+- Query results and Grafana Assistant prompts still pass through Grafana Cloud, so Security should review that path as well as the data at rest.
+- Tenants who move to CP3 and later have data moved into Grafana Cloud would go through two changes.
+- Some effort is spent building AMP and OpenSearch at CP3 scale, which may later be retired if data moves.
+- The Grafana Cloud stack is currently on the Pro plan, which is not suitable for live services. See [ADR 0005](/architecture-decision-records/0005-purchase-grafana-cloud-enterprise-plan.html).
+
+## More Information
+
+- [Grafana Cloud architecture](/architecture/grafana-cloud.html)
+- [ADR 0005: Purchase the Grafana Cloud Enterprise plan](/architecture-decision-records/0005-purchase-grafana-cloud-enterprise-plan.html)
+- [Separate Amazon Managed Grafana and Grafana Cloud in the codebase (#336)](https://github.com/ministryofjustice/observability-platform/issues/336)

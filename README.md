@@ -7,7 +7,7 @@
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ministryofjustice/observability-platform)
 
 > [!IMPORTANT]
-> The service is currently in discovery and subject to change
+> The platform is changing. Amazon Managed Grafana is the current service, and we are building Grafana Cloud (hybrid data model) for the Cloud Platform 3 go-live in June 2027. See [ADR 0004](source/architecture-decision-records/0004-use-grafana-cloud-hybrid-model-for-cp3.html.md.erb). Everything is subject to change.
 
 ## About this repository
 

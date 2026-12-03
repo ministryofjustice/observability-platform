@@ -1,0 +1,60 @@
+---
+title: Purchase the Grafana Cloud Enterprise plan
+last_reviewed_on: 2026-12-03
+review_in: 3 months
+---
+
+# <%= current_page.data.title %>
+
+## Metadata
+
+| ID   | Data Proposed | Proposer(s)                    | Data Decided | Decider(s)                | Status      |
+|:----:|:-------------:|:------------------------------:|:------------:|:-------------------------:|:-----------:|
+| 0005 | 02/12/2026    | Observability Platform team    | 03/12/2026   | Deputy Director, Chief Engineer<br>Head of Strategy | ✅ Accepted |
+
+## Context and Problem Statement
+
+We have decided to [use Grafana Cloud with a hybrid data model for CP3](/architecture-decision-records/0004-use-grafana-cloud-hybrid-model-for-cp3.html), with live services starting to move from Cloud Platform 2 to Cloud Platform 3 in June 2027.
+
+Our Grafana Cloud subscription is on the **Pro** plan. Pro is pay as you go with 8x5 email support. Grafana Labs considers it right for building and piloting, but not for live services.
+
+Note that "Enterprise" here means Grafana Cloud's top plan, which is still fully managed by Grafana Labs. It is not Grafana Enterprise, the self-hosted product, which we do not need.
+
+## Decision Drivers
+
+- Live services will depend on the platform from June 2027.
+- Grafana Labs recommends having the Enterprise plan in place before live data goes onto CP3.
+- We need support outside working hours and help with access design and migrations.
+- Every Grafana Cloud option we considered already spends more than the Enterprise plan's minimum commitment.
+
+## Considered Options
+
+1. Stay on the Pro plan.
+1. Move to the Enterprise plan.
+1. Move to the Enterprise plan and add the Premium Support add-on.
+
+## Decision Outcome
+
+We will **purchase the Enterprise plan in Q1 2027**, as an annual contract bought as a private offer on AWS Marketplace, the same route as the current Pro subscription. The exact purchase date is to be confirmed. This puts the plan in place before live services start moving to CP3 in June 2027, as Grafana Labs recommends.
+
+The Enterprise plan adds:
+
+- 24/7 support for all issues.
+- An Observability Architect, an experienced SRE who works with the team on access design and migrations.
+- Custom retention for audit needs.
+- A committed annual spend, which usage draws down, and which gives us a basis for negotiating our rate.
+
+Premium Support is not expected to be needed at first and is not part of this decision. Fast Start and Professional Services packages are also not part of it, and will be considered separately if we need more build capacity.
+
+## Consequences
+
+- The platform team has out-of-hours vendor support when CP3 services go live.
+- The Observability Architect can help with the access design for [Cloud Platform tenants](https://github.com/ministryofjustice/observability-platform/issues/339) and, if we decide to do it, with the Kubernetes metrics extended goal in ADR 0004.
+- The Enterprise plan is a vendor support arrangement for the platform team. It does not change how tenants contact us, and it does not create a service level for tenants. Ownership and support between Cloud Platform and the Observability Platform team is covered by [#340](https://github.com/ministryofjustice/observability-platform/issues/340).
+- We take on an annual commitment, so spend needs monitoring against it.
+- Until the plan is purchased, live services should not depend on Pro-level support.
+
+## More Information
+
+- [ADR 0004: Use Grafana Cloud with a hybrid data model for Cloud Platform 3](/architecture-decision-records/0004-use-grafana-cloud-hybrid-model-for-cp3.html)
+- [Grafana Cloud architecture](/architecture/grafana-cloud.html)
